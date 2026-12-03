@@ -42,3 +42,16 @@ sudo apt install -y openssh-server nginx curl ca-certificates
 ```
 
 Для проверки откройте `http://127.0.0.1:8080/` в браузере Windows. На учебном стенде Nginx вернул HTTP 200 и стартовую страницу «Welcome to nginx!». Так проверен проброс TCP с порта 8080 в Windows на порт 80 в Ubuntu.
+
+Установите инструменты для работы с исходниками, архивами, базой данных и учебными скриптами.
+
+```bash
+sudo apt install -y git xz-utils sqlite3 python3
+```
+
+| Команда проверки | Версия на стенде |
+|---|---|
+| `git --version` | 2.43.0 |
+| `xz --version` | 5.4.5 |
+| `sqlite3 --version` | 3.45.1 |
+| `python3 --version` | 3.12.3 |
