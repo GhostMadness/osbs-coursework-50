@@ -83,3 +83,14 @@ sha256sum -c node-checksum.txt
 ```
 
 На стенде проверка завершилась сообщением `node-v24.22.2-linux-x64.tar.xz: OK`.
+
+После успешной проверки распакуйте архив из текущей папки в `/opt/node24` и добавьте ссылки на исполняемые файлы в `/usr/local/bin`.
+
+```bash
+sudo mkdir -p /opt/node24
+sudo tar -xJf node-v24.22.2-linux-x64.tar.xz -C /opt/node24 --strip-components=1
+sudo ln -sfn /opt/node24/bin/node /usr/local/bin/node
+sudo ln -sfn /opt/node24/bin/npm /usr/local/bin/npm
+```
+
+На стенде команда `node --version` вернула `v24.22.2`, а `npm --version` — `11.19.1`.
