@@ -117,3 +117,13 @@ scp -P 2222 -r .\web-starter artem@127.0.0.1:~/
 ```
 
 После копирования команда `ls ~/web-starter` в Ubuntu показала папку `public` и файлы `package.json`, `package-lock.json`, `README.txt`, `sample.txt`, `server.mjs`.
+
+В SSH-сеансе установите зависимости и запустите учебный сервер.
+
+```bash
+cd ~/web-starter
+npm ci
+node server.mjs
+```
+
+На стенде `npm ci` установил 73 пакета. При запуске сервер вывел `Откройте http://127.0.0.1:3001`. Этот адрес относится к Ubuntu. Оставьте SSH-сеанс открытым, пока работаете с примером.
