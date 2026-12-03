@@ -55,3 +55,14 @@ sudo apt install -y git xz-utils sqlite3 python3
 | `xz --version` | 5.4.5 |
 | `sqlite3 --version` | 3.45.1 |
 | `python3 --version` | 3.12.3 |
+
+## Автозапуск SSH
+
+В Ubuntu включите автозапуск OpenSSH и проверьте состояние службы.
+
+```bash
+sudo systemctl enable --now ssh
+systemctl status ssh --no-pager
+```
+
+На стенде `ssh.service` имеет статус `enabled` (автозапуск включён) и `active (running)` (служба работает). Журнал SSH подтвердил успешный вход пользователя `artem` по паролю.
