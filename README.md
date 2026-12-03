@@ -107,3 +107,13 @@ JS
 ```
 
 На стенде Node.js вывел `[Object: null prototype] { ok: 1 }`.
+
+## Учебный веб-пример
+
+Откройте PowerShell в папке студенческого комплекта, где находится каталог `web-starter`, и скопируйте его в домашнюю папку пользователя Ubuntu.
+
+```powershell
+scp -P 2222 -r .\web-starter artem@127.0.0.1:~/
+```
+
+После копирования команда `ls ~/web-starter` в Ubuntu показала папку `public` и файлы `package.json`, `package-lock.json`, `README.txt`, `sample.txt`, `server.mjs`.
