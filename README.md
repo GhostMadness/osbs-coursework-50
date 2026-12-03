@@ -94,3 +94,16 @@ sudo ln -sfn /opt/node24/bin/npm /usr/local/bin/npm
 ```
 
 На стенде команда `node --version` вернула `v24.22.2`, а `npm --version` — `11.19.1`.
+
+Для проверки встроенного модуля SQLite выполните в Ubuntu запрос к базе в оперативной памяти.
+
+```bash
+node <<'JS'
+const { DatabaseSync } = require('node:sqlite');
+const db = new DatabaseSync(':memory:');
+console.log(db.prepare('select 1 as ok').get());
+db.close();
+JS
+```
+
+На стенде Node.js вывел `[Object: null prototype] { ok: 1 }`.
