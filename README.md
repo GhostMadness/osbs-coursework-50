@@ -153,3 +153,13 @@ scp -P 2222 -r .\demo artem@127.0.0.1:~/filelab-demo
 ```
 
 На стенде команда `ls ~/filelab-demo` показала каталоги `deploy`, `public` и файлы `install-demo.sh`, `package.json`, `server.mjs`, `worker.mjs`.
+
+На выделенной учебной ВМ перейдите в каталог примера, прочитайте сценарий установки (клавиша `q` закрывает просмотр) и запустите его.
+
+```bash
+cd ~/filelab-demo
+less install-demo.sh
+sudo bash install-demo.sh
+```
+
+При установке проверка конфигурации Nginx прошла успешно. systemd создал ссылки автозапуска для `filelab-api` и `filelab-worker`. После успешного запроса к `/api/health` через Nginx сценарий вывел `Demo installed. Check /api/health and read the service journals.`
