@@ -173,3 +173,5 @@ curl -fsS http://127.0.0.1/api/health
 ```
 
 Каждая из трёх служб вернула `active`. На запрос напрямую к Node.js (порт 3000) и через Nginx (порт 80) ответил один процесс. В обоих ответах были `status: ok`, `version: infrastructure-demo`, `topic: demo` и PID 2298 на момент проверки.
+
+В браузере Windows откройте `http://127.0.0.1:8080/` и нажмите «Проверить API». На странице «Проверка учебного сервера» появился ответ `{"status":"ok","version":"infrastructure-demo","topic":"demo","pid":2298}`. PID совпал с ответами обоих запросов из Ubuntu.
