@@ -163,3 +163,13 @@ sudo bash install-demo.sh
 ```
 
 При установке проверка конфигурации Nginx прошла успешно. systemd создал ссылки автозапуска для `filelab-api` и `filelab-worker`. После успешного запроса к `/api/health` через Nginx сценарий вывел `Demo installed. Check /api/health and read the service journals.`
+
+Для проверки в Ubuntu выполните команды:
+
+```bash
+systemctl is-active filelab-api filelab-worker nginx
+curl -fsS http://127.0.0.1:3000/api/health
+curl -fsS http://127.0.0.1/api/health
+```
+
+Каждая из трёх служб вернула `active`. На запрос напрямую к Node.js (порт 3000) и через Nginx (порт 80) ответил один процесс. В обоих ответах были `status: ok`, `version: infrastructure-demo`, `topic: demo` и PID 2298 на момент проверки.
