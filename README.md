@@ -68,3 +68,18 @@ systemctl status ssh --no-pager
 На стенде `ssh.service` имеет статус `enabled` (автозапуск включён) и `active (running)` (служба работает). Журнал SSH подтвердил успешный вход пользователя `artem` по паролю.
 
 Автозапуск проверен перезагрузкой ВМ. Команда `sudo reboot` завершила SSH-сеанс. После появления `osbs-50 login:` в консоли VirtualBox пользователь снова подключился из PowerShell. В новом сеансе команда `uptime -s` показала время загрузки `2026-12-03 17:57:38` по часам Ubuntu.
+
+## Подготовка Node.js
+
+В Ubuntu x86-64 скачайте архив Node.js v24.22.2 и список контрольных сумм из каталога этого выпуска.
+
+```bash
+mkdir -p ~/filelab-install
+cd ~/filelab-install
+curl -fLO https://nodejs.org/dist/v24.22.2/node-v24.22.2-linux-x64.tar.xz
+curl -fLO https://nodejs.org/dist/v24.22.2/SHASUMS256.txt
+grep -F '  node-v24.22.2-linux-x64.tar.xz' SHASUMS256.txt > node-checksum.txt
+sha256sum -c node-checksum.txt
+```
+
+На стенде проверка завершилась сообщением `node-v24.22.2-linux-x64.tar.xz: OK`.
