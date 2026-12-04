@@ -190,3 +190,7 @@ curl -fsS http://127.0.0.1/api/health
 Команда `namei -l /var/lib/filelab` показала, что у каталогов `/`, `/var` и `/var/lib` владелец и группа `root:root`, права `755`. Пользователь службы может пройти через каждый из них и записывать данные в принадлежащий ему каталог `/var/lib/filelab`.
 
 Пользователи запущенных процессов проверены командой `ps -eo user,pid,ppid,args | grep '[n]ode'`. На момент проверки у обоих процессов был пользователь `filelab` и PPID 1. Сервер `/opt/filelab/server.mjs` имел PID 2298, совпадающий с полем `pid` в ответе API. Обработчик `/opt/filelab/worker.mjs` имел отдельный PID 2302.
+
+### Настройки запуска API
+
+Команда `systemctl cat filelab-api --no-pager` показала файл `/etc/systemd/system/filelab-api.service`. В секции `[Service]` заданы пользователь и группа `filelab`, рабочий каталог `/opt/filelab` и команда запуска `/usr/local/bin/node /opt/filelab/server.mjs`. Параметры `Restart=on-failure` и `RestartSec=3` задают перезапуск после сбоя с задержкой в три секунды. Штатная остановка через `systemctl stop` оставляет службу остановленной.
