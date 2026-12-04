@@ -196,3 +196,14 @@ curl -fsS http://127.0.0.1/api/health
 Команда `systemctl cat filelab-api --no-pager` показала файл `/etc/systemd/system/filelab-api.service`. В секции `[Service]` заданы пользователь и группа `filelab`, рабочий каталог `/opt/filelab` и команда запуска `/usr/local/bin/node /opt/filelab/server.mjs`. Параметры `Restart=on-failure` и `RestartSec=3` задают перезапуск после сбоя с задержкой в три секунды. Штатная остановка через `systemctl stop` оставляет службу остановленной.
 
 Команда `systemctl cat filelab-worker --no-pager` показала в файле `/etc/systemd/system/filelab-worker.service` строку `ExecStart=/usr/local/bin/node /opt/filelab/worker.mjs`. Пользователь и группа обработчика — `filelab`, рабочий каталог — `/opt/filelab`. Команда запуска совпала с выводом `ps` для процесса обработчика.
+
+### Проверка после включения ВМ
+
+После запуска ранее выключенной ВМ выполните в SSH-сеансе:
+
+```bash
+systemctl is-enabled filelab-api filelab-worker nginx
+systemctl is-active filelab-api filelab-worker nginx
+```
+
+Для всех трёх служб первая команда вернула `enabled`, вторая — `active`. После загрузки запрос из Windows к `http://127.0.0.1:8080/api/health` вернул `status: ok` и PID 670.
