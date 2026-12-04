@@ -207,3 +207,9 @@ systemctl is-active filelab-api filelab-worker nginx
 ```
 
 Для всех трёх служб первая команда вернула `enabled`, вторая — `active`. После загрузки запрос из Windows к `http://127.0.0.1:8080/api/health` вернул `status: ok` и PID 670.
+
+### Обслуживание страницы и API через Nginx
+
+Конфигурация проверена командой `cat /etc/nginx/sites-enabled/filelab`. Nginx слушает порт 80. Директивы `root /var/www/filelab;` и `index index.html;` задают файл `/var/www/filelab/index.html` для запроса к `/`.
+
+В блоке `location /api/` указано `proxy_pass http://127.0.0.1:3000;`. Благодаря такой записи Nginx передаёт исходный путь запроса: обращение браузера к `/api/health` поступает в Node.js как `/api/health`.
