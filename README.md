@@ -213,3 +213,11 @@ systemctl is-active filelab-api filelab-worker nginx
 Конфигурация проверена командой `cat /etc/nginx/sites-enabled/filelab`. Nginx слушает порт 80. Директивы `root /var/www/filelab;` и `index index.html;` задают файл `/var/www/filelab/index.html` для запроса к `/`.
 
 В блоке `location /api/` указано `proxy_pass http://127.0.0.1:3000;`. Благодаря такой записи Nginx передаёт исходный путь запроса: обращение браузера к `/api/health` поступает в Node.js как `/api/health`.
+
+После загрузки ВМ команда `sudo ss -ltnp` показала следующие слушающие TCP-сокеты:
+
+| Служба | Адрес в Ubuntu | Назначение |
+|---|---|---|
+| SSH | `0.0.0.0:22`, `[::]:22` | Приём SSH-соединений по IPv4 и IPv6. |
+| Nginx | `0.0.0.0:80` | Приём HTTP-запросов на всех IPv4-интерфейсах ВМ. |
+| API Node.js | `127.0.0.1:3000` | Приём запросов внутри ВМ. В выводе `ss` указан `MainThread` с PID 670, совпадающим с полем `pid` в ответе `/api/health` после загрузки. |
