@@ -191,6 +191,8 @@ curl -fsS http://127.0.0.1/api/health
 
 Пользователи запущенных процессов проверены командой `ps -eo user,pid,ppid,args | grep '[n]ode'`. На момент проверки у обоих процессов был пользователь `filelab` и PPID 1. Сервер `/opt/filelab/server.mjs` имел PID 2298, совпадающий с полем `pid` в ответе API. Обработчик `/opt/filelab/worker.mjs` имел отдельный PID 2302.
 
-### Настройки запуска API
+### Настройки запуска API и обработчика
 
 Команда `systemctl cat filelab-api --no-pager` показала файл `/etc/systemd/system/filelab-api.service`. В секции `[Service]` заданы пользователь и группа `filelab`, рабочий каталог `/opt/filelab` и команда запуска `/usr/local/bin/node /opt/filelab/server.mjs`. Параметры `Restart=on-failure` и `RestartSec=3` задают перезапуск после сбоя с задержкой в три секунды. Штатная остановка через `systemctl stop` оставляет службу остановленной.
+
+Команда `systemctl cat filelab-worker --no-pager` показала в файле `/etc/systemd/system/filelab-worker.service` строку `ExecStart=/usr/local/bin/node /opt/filelab/worker.mjs`. Пользователь и группа обработчика — `filelab`, рабочий каталог — `/opt/filelab`. Команда запуска совпала с выводом `ps` для процесса обработчика.
