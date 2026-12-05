@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { readFileSync, statSync } from 'node:fs';
+import { basename, resolve } from 'node:path';
+import { distribute } from './distribute.mjs';
+
+const caseDir = process.argv[2];
+if (!caseDir) {
+  console.error('Укажите путь к каталогу cases/50 из учебного комплекта.');
+  process.exit(1);
+}
+
+function readCaseFile(name) {
+  return JSON.parse(readFileSync(resolve(caseDir, name), 'utf8'));
+}
+
+const input = readCaseFile('case.json');
+const expected = readCaseFile('expected.json').facts;
+const files = input.files.map((path) => ({
+  name: basename(path),
+  size: statSync(resolve(caseDir, path)).size,
+}));
+
+const groups = distribute(files, input.params.packages);
+const sizes = groups.map((group) => group.size);
+assert.deepEqual(groups.map((group) => group.files), expected.packages);
+assert.deepEqual(sizes, expected.sizes);
+assert.equal(Math.max(...sizes) - Math.min(...sizes), expected.imbalance);
+console.log('OK: контрольный случай из комплекта', groups);
+
+const equalSizes = [
+  { name: 'c', size: 6 },
+  { name: 'b', size: 8 },
+  { name: 'a', size: 6 },
+];
+assert.deepEqual(distribute(equalSizes, 2), [
+  { files: ['b'], size: 8 },
+  { files: ['c', 'a'], size: 12 },
+]);
+console.log('OK: равные по размеру файлы сохранили порядок ввода');
+
+const threeGroups = distribute(files, 3);
+assert.deepEqual(threeGroups, [
+  { files: ['f1.bin'], size: 8 },
+  { files: ['f2.bin'], size: 7 },
+  { files: ['f3.bin', 'f4.bin'], size: 11 },
+]);
+console.log('OK: три пакета', threeGroups);
