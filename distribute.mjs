@@ -1,4 +1,8 @@
 export function distribute(files, packageCount) {
+  if (!Number.isInteger(packageCount) || packageCount < 2 ||
+    packageCount > 5 || packageCount > files.length) {
+  throw new RangeError('Число пакетов должно быть целым, от 2 до 5 и не больше числа файлов');
+  }
   const packages = Array.from({ length: packageCount }, () => ({
     files: [],
     size: 0,

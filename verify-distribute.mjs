@@ -45,3 +45,20 @@ assert.deepEqual(threeGroups, [
   { files: ['f3.bin', 'f4.bin'], size: 11 },
 ]);
 console.log('OK: три пакета', threeGroups);
+
+const sixFiles = Array.from({ length: 6 }, (_, index) => ({
+  name: `file-${index + 1}`,
+  size: 1,
+}));
+for (const count of [1, 6, 2.5, '2']) {
+  assert.throws(() => distribute(sixFiles, count), RangeError);
+}
+assert.throws(() => distribute(files, 5), RangeError);
+console.log('OK: отклонены 1, 6, дробное и строковое значения, а также 5 пакетов для 4 файлов');
+
+for (const count of [2, 5]) {
+  const boundaryFiles = sixFiles.slice(0, count);
+  assert.deepEqual(distribute(boundaryFiles, count),
+    boundaryFiles.map((file) => ({ files: [file.name], size: file.size })));
+}
+console.log('OK: для 2 и 5 файлов можно создать столько же пакетов');
