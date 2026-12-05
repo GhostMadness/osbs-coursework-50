@@ -11,7 +11,7 @@ import { unzipSync } from 'fflate';
 import { verifyResults } from './verify-results.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-if (!process.argv[2]) throw new Error('Укажите путь к комплекту преподавателя');
+if (!process.argv[2]) throw new Error('Укажите путь к учебному комплекту');
 const kit = path.resolve(process.argv[2]);
 const temp = await mkdtemp(path.join(os.tmpdir(), 'filelab50-'));
 const caseDir = path.join(kit, 'cases', '50');
@@ -64,7 +64,7 @@ try {
   const examiner = launch(path.join(kit, 'check-http.mjs'), {}, [url, caseDir, output]);
   assert.equal(await examiner.ended, 0, examiner.lines);
   report.official = await verifyResults(caseDir, output);
-  check('Контроль преподавателя, JSON, состав и байты обоих ZIP');
+  check('Контрольный набор варианта 50, JSON, состав и байты обоих ZIP');
   const special = await waitState(await submit(), 'succeeded');
   const reply = await (await fetch(url + special.results[0].url)).json();
   assert.deepEqual(reply.packages.map(p => p.files.map(f => f.index)), [[1,3],[2]]);
