@@ -1,4 +1,7 @@
 export function distribute(files, packageCount) {
+  if (files.length < 2 || files.length > 10) {
+    throw new RangeError('Количество входных файлов должно быть от 2 до 10');
+  }
   if (!Number.isInteger(packageCount) || packageCount < 2 ||
     packageCount > 5 || packageCount > files.length) {
   throw new RangeError('Число пакетов должно быть целым, от 2 до 5 и не больше числа файлов');

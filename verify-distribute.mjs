@@ -62,3 +62,21 @@ for (const count of [2, 5]) {
     boundaryFiles.map((file) => ({ files: [file.name], size: file.size })));
 }
 console.log('OK: для 2 и 5 файлов можно создать столько же пакетов');
+
+const elevenFiles = Array.from({ length: 11 }, (_, i) => ({ name: String(i + 1), size: 1 }));
+for (const length of [1, 11]) {
+  assert.throws(() => distribute(elevenFiles.slice(0, length), 2), {
+    name: 'RangeError',
+    message: /количество входных файлов/i,
+  });
+}
+for (const length of [2, 10]) {
+  const inputs = elevenFiles.slice(0, length);
+  const result = distribute(inputs, 2);
+  for (const [index, group] of result.entries()) {
+    const names = inputs.filter((_, i) => i % 2 === index).map((file) => file.name);
+    assert.deepEqual(group, { files: names, size: length / 2 });
+  }
+  assert.equal(result.length, 2);
+}
+console.log('OK: 1 и 11 файлов отклонены, 2 и 10 полностью распределены по двум пакетам');
