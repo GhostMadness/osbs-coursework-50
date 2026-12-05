@@ -1,0 +1,67 @@
+=== UTC and reboot ===
+2026-12-05T18:18:28Z
+2026-12-05 18:14:31
+
+=== Code ===
+filelab-source-25a5715.tar.gz: OK
+MATCH /opt/filelab/distribute.mjs
+MATCH /opt/filelab/store.mjs
+MATCH /opt/filelab/upload.mjs
+MATCH /opt/filelab/server.mjs
+MATCH /opt/filelab/worker.mjs
+MATCH /opt/filelab/process-job.mjs
+MATCH /opt/filelab/VERSION
+MATCH /opt/filelab/package.json
+MATCH /opt/filelab/package-lock.json
+MATCH /opt/filelab/public/index.html
+MATCH /opt/filelab/public/app.js
+MATCH /var/www/filelab/index.html
+MATCH /var/www/filelab/app.js
+MATCH /etc/systemd/system/filelab-api.service
+MATCH /etc/systemd/system/filelab-worker.service
+MATCH /etc/nginx/sites-enabled/filelab
+
+=== Services ===
+active
+active
+active
+enabled
+enabled
+enabled
+Restart=on-failure
+MainPID=701
+User=filelab
+Group=filelab
+KillMode=control-group
+PROCESS USER filelab
+Restart=on-failure
+MainPID=702
+User=filelab
+Group=filelab
+KillMode=control-group
+PROCESS USER filelab
+
+=== Storage and ports ===
+drwxr-xr-x root:root /opt/filelab
+drwxr-xr-x root:root /var/www/filelab
+drwxr-x--- filelab:filelab /var/lib/filelab
+-rw------- root:root /etc/filelab.env
+
+-rw-r----- filelab:filelab /var/lib/filelab/jobs.sqlite
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*
+LISTEN 0      511        127.0.0.1:3000      0.0.0.0:*
+LISTEN 0      4096            [::]:22           [::]:*
+
+=== Application journal (selected event fields) ===
+{"time":"2026-12-05T18:12:54.345Z","event":"accepted","id":"0833da61-1024-4274-bf03-97a309ac746b","pid":null,"code":null}
+{"time":"2026-12-05T18:12:54.362Z","event":"started","id":"0833da61-1024-4274-bf03-97a309ac746b","pid":3081,"code":null}
+{"time":"2026-12-05T18:13:04.649Z","event":"succeeded","id":"0833da61-1024-4274-bf03-97a309ac746b","pid":3081,"code":null}
+{"time":"2026-12-05T18:13:05.644Z","event":"accepted","id":"16c2d91c-585e-4cab-b835-ef7ddc21c0b7","pid":null,"code":null}
+{"time":"2026-12-05T18:13:05.717Z","event":"started","id":"16c2d91c-585e-4cab-b835-ef7ddc21c0b7","pid":3377,"code":null}
+{"time":"2026-12-05T18:13:06.068Z","event":"accepted","id":"c9ac4098-706e-48c9-bfa4-b2eb19d27388","pid":null,"code":null}
+{"time":"2026-12-05T18:13:10.598Z","event":"failed","id":"16c2d91c-585e-4cab-b835-ef7ddc21c0b7","pid":null,"code":"interrupted"}
+{"time":"2026-12-05T18:13:10.611Z","event":"started","id":"c9ac4098-706e-48c9-bfa4-b2eb19d27388","pid":3509,"code":null}
+{"time":"2026-12-05T18:13:20.699Z","event":"succeeded","id":"c9ac4098-706e-48c9-bfa4-b2eb19d27388","pid":3509,"code":null}
+
+FILELAB_AUDIT_OK

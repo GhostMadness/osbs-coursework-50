@@ -1,15 +1,38 @@
-=== UTC and reboot ===
-2026-12-05T18:18:28Z
-2026-12-05 18:14:31
+=== Release ===
+Source commit: 91eac3f0b77f47b40389e9419ef372d4708c68cf
+Source SHA256: 2622572fd71b642b62d8e24622040927fdaa8f6c15fbef508b4666b6cd8c723d
+release.tar.gz: OK
 
-=== Code ===
-filelab-source-25a5715.tar.gz: OK
-MATCH /opt/filelab/distribute.mjs
-MATCH /opt/filelab/store.mjs
-MATCH /opt/filelab/upload.mjs
-MATCH /opt/filelab/server.mjs
-MATCH /opt/filelab/worker.mjs
-MATCH /opt/filelab/process-job.mjs
+=== Install ===
+
+added 71 packages, and audited 72 packages in 2s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+1 moderate severity vulnerability
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+curl: (22) The requested URL returned error: 502
+{"status":"ok","version":"1.0.0","topic":"50"}
+
+=== UTC ===
+2026-12-05T19:42:38Z
+
+=== Source and installed files ===
+MATCH /opt/filelab/src/distribute.mjs
+MATCH /opt/filelab/src/process-job.mjs
+MATCH /opt/filelab/src/server.mjs
+MATCH /opt/filelab/src/store.mjs
+MATCH /opt/filelab/src/upload.mjs
+MATCH /opt/filelab/src/worker.mjs
 MATCH /opt/filelab/VERSION
 MATCH /opt/filelab/package.json
 MATCH /opt/filelab/package-lock.json
@@ -22,46 +45,28 @@ MATCH /etc/systemd/system/filelab-worker.service
 MATCH /etc/nginx/sites-enabled/filelab
 
 === Services ===
-active
-active
-active
-enabled
-enabled
-enabled
-Restart=on-failure
-MainPID=701
+filelab-api active enabled
+filelab-worker active enabled
+nginx active enabled
+tailscaled active enabled
+MainPID=2783
+ExecStart={ path=/usr/local/bin/node ; argv[]=/usr/local/bin/node /opt/filelab/src/server.mjs ; ignore_errors=no ; start_time=[Sat 2026-12-05 19:42:37 UTC] ; stop_time=[n/a] ; pid=2783 ; code=(null) ; status=0/0 }
 User=filelab
-Group=filelab
-KillMode=control-group
-PROCESS USER filelab
-Restart=on-failure
-MainPID=702
+
+MainPID=2784
+ExecStart={ path=/usr/local/bin/node ; argv[]=/usr/local/bin/node /opt/filelab/src/worker.mjs ; ignore_errors=no ; start_time=[Sat 2026-12-05 19:42:37 UTC] ; stop_time=[n/a] ; pid=2784 ; code=(null) ; status=0/0 }
 User=filelab
-Group=filelab
-KillMode=control-group
-PROCESS USER filelab
 
-=== Storage and ports ===
-drwxr-xr-x root:root /opt/filelab
-drwxr-xr-x root:root /var/www/filelab
-drwxr-x--- filelab:filelab /var/lib/filelab
--rw------- root:root /etc/filelab.env
+=== Configuration ===
+Existing /etc/filelab.env preserved
+TEST_DELAY_MS=0
+TEST_DELAY_MS=0
 
--rw-r----- filelab:filelab /var/lib/filelab/jobs.sqlite
-LISTEN 0      511          0.0.0.0:80        0.0.0.0:*
-LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*
-LISTEN 0      511        127.0.0.1:3000      0.0.0.0:*
-LISTEN 0      4096            [::]:22           [::]:*
+=== Tailscale and SSH ===
+100.91.130.67
+root
 
-=== Application journal (selected event fields) ===
-{"time":"2026-12-05T18:12:54.345Z","event":"accepted","id":"0833da61-1024-4274-bf03-97a309ac746b","pid":null,"code":null}
-{"time":"2026-12-05T18:12:54.362Z","event":"started","id":"0833da61-1024-4274-bf03-97a309ac746b","pid":3081,"code":null}
-{"time":"2026-12-05T18:13:04.649Z","event":"succeeded","id":"0833da61-1024-4274-bf03-97a309ac746b","pid":3081,"code":null}
-{"time":"2026-12-05T18:13:05.644Z","event":"accepted","id":"16c2d91c-585e-4cab-b835-ef7ddc21c0b7","pid":null,"code":null}
-{"time":"2026-12-05T18:13:05.717Z","event":"started","id":"16c2d91c-585e-4cab-b835-ef7ddc21c0b7","pid":3377,"code":null}
-{"time":"2026-12-05T18:13:06.068Z","event":"accepted","id":"c9ac4098-706e-48c9-bfa4-b2eb19d27388","pid":null,"code":null}
-{"time":"2026-12-05T18:13:10.598Z","event":"failed","id":"16c2d91c-585e-4cab-b835-ef7ddc21c0b7","pid":null,"code":"interrupted"}
-{"time":"2026-12-05T18:13:10.611Z","event":"started","id":"c9ac4098-706e-48c9-bfa4-b2eb19d27388","pid":3509,"code":null}
-{"time":"2026-12-05T18:13:20.699Z","event":"succeeded","id":"c9ac4098-706e-48c9-bfa4-b2eb19d27388","pid":3509,"code":null}
+=== Health ===
+{"status":"ok","version":"1.0.0","topic":"50"}
 
-FILELAB_AUDIT_OK
+=== Upgrade and audit OK ===
