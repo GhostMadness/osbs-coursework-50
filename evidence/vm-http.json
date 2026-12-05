@@ -1,0 +1,120 @@
+{
+  "startedAt": "2026-12-05T18:14:25.665Z",
+  "origin": "http://127.0.0.1:8080",
+  "case": "50",
+  "checks": [
+    "health.status is ok",
+    "version is present",
+    "server is not the infrastructure demonstration",
+    "health.topic matches the case",
+    "case has 1..10 files",
+    "input total is within the teaching limit",
+    "job id is a safe nonempty string",
+    "POST returns an accepted state",
+    "GET returns the requested job id",
+    "job completed successfully",
+    "successful job has null error",
+    "createdAt is a timestamp",
+    "startedAt is a timestamp",
+    "finishedAt is a timestamp",
+    "job timestamps are ordered",
+    "results contains 1..100 artifacts",
+    "artifact 1 size matches",
+    "artifact 2 size matches",
+    "artifact 3 size matches",
+    "job listing respects its contract"
+  ],
+  "downloads": [
+    {
+      "serverName": "distribution.json",
+      "localName": "artifact-001.json",
+      "size": 790,
+      "sha256": "17448b8471e863163389ced2672253cde05fda19f227e2a0f8db4372a14fe674"
+    },
+    {
+      "serverName": "package-1.zip",
+      "localName": "artifact-002.zip",
+      "size": 231,
+      "sha256": "0ccf3d24a9f22ac153b9f9f05ff24b6aef3f79db43746d46dfd53cd22d3f3119"
+    },
+    {
+      "serverName": "package-2.zip",
+      "localName": "artifact-003.zip",
+      "size": 231,
+      "sha256": "463422abd2b2993e2f8c6f893cb901f172b7e4107a2d23c09d08d0ce2a318b46"
+    }
+  ],
+  "outcome": "transport_passed_semantic_review_required",
+  "health": {
+    "status": "ok",
+    "version": "1.0.0",
+    "topic": "50"
+  },
+  "jobId": "57ddf830-ce88-4688-b559-6ef599412bdf",
+  "observedStates": [
+    {
+      "time": "2026-12-05T18:14:44.840Z",
+      "state": "queued"
+    },
+    {
+      "time": "2026-12-05T18:14:45.846Z",
+      "state": "succeeded"
+    }
+  ],
+  "job": {
+    "id": "57ddf830-ce88-4688-b559-6ef599412bdf",
+    "state": "succeeded",
+    "createdAt": "2026-12-05T18:14:28.048Z",
+    "startedAt": "2026-12-05T18:14:28.122Z",
+    "finishedAt": "2026-12-05T18:14:28.229Z",
+    "params": {
+      "packages": 2
+    },
+    "inputs": [
+      {
+        "index": 1,
+        "name": "f1.bin",
+        "size": 8,
+        "stored": "input-1"
+      },
+      {
+        "index": 2,
+        "name": "f2.bin",
+        "size": 7,
+        "stored": "input-2"
+      },
+      {
+        "index": 3,
+        "name": "f3.bin",
+        "size": 6,
+        "stored": "input-3"
+      },
+      {
+        "index": 4,
+        "name": "f4.bin",
+        "size": 5,
+        "stored": "input-4"
+      }
+    ],
+    "error": null,
+    "results": [
+      {
+        "name": "distribution.json",
+        "size": 790,
+        "url": "/api/jobs/57ddf830-ce88-4688-b559-6ef599412bdf/results/distribution.json"
+      },
+      {
+        "name": "package-1.zip",
+        "size": 231,
+        "url": "/api/jobs/57ddf830-ce88-4688-b559-6ef599412bdf/results/package-1.zip"
+      },
+      {
+        "name": "package-2.zip",
+        "size": 231,
+        "url": "/api/jobs/57ddf830-ce88-4688-b559-6ef599412bdf/results/package-2.zip"
+      }
+    ]
+  },
+  "note": "Downloaded files are untrusted data. Compare their contents with expected.json. This report does not check Linux setup, recovery or algorithm correctness.",
+  "finishedAt": "2026-12-05T18:14:45.876Z"
+}
