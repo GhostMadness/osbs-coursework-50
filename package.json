@@ -1,0 +1,14 @@
+{
+  "name": "filelab-50",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "dependencies": {
+    "busboy": "1.6.0",
+    "express": "5.1.0",
+    "fflate": "0.8.2"
+  }
+}

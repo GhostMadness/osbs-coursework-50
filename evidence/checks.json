@@ -1,0 +1,369 @@
+{
+  "date": "2026-12-05T13:33:45.727Z",
+  "node": "v24.19.0",
+  "os": "win32",
+  "checks": [
+    "Контроль преподавателя, JSON, состав и байты обоих ZIP",
+    "Пустой файл, одинаковые имена и размеры, другой параметр, ошибки ввода, пределы размеров",
+    "Очередь при остановленном worker, серии из трёх заданий, лимиты 1 и 2, отдельный перезапуск API",
+    "Прерывание активного задания, продолжение очереди, тайм-аут"
+  ],
+  "series": [
+    {
+      "limit": 1,
+      "peak": 1,
+      "times": [
+        {
+          "id": "535b19bc-cd45-4b0e-9c40-5f6532769510",
+          "start": 1796477628008,
+          "end": 1796477629076,
+          "waitMs": 58,
+          "runMs": 1068
+        },
+        {
+          "id": "d34908f6-e9bf-4754-8772-cc107ef02be8",
+          "start": 1796477629217,
+          "end": 1796477630278,
+          "waitMs": 1264,
+          "runMs": 1061
+        },
+        {
+          "id": "ce6800f9-611a-498b-b6a7-8ef0b72d4b5c",
+          "start": 1796477630423,
+          "end": 1796477631487,
+          "waitMs": 2465,
+          "runMs": 1064
+        }
+      ]
+    },
+    {
+      "limit": 2,
+      "peak": 2,
+      "times": [
+        {
+          "id": "3f9d25f7-cbfb-4ae0-8de3-466f47741d85",
+          "start": 1796477631581,
+          "end": 1796477632648,
+          "waitMs": 59,
+          "runMs": 1067
+        },
+        {
+          "id": "810187dd-7a3b-40c0-a73c-098635adca1d",
+          "start": 1796477631590,
+          "end": 1796477632655,
+          "waitMs": 62,
+          "runMs": 1065
+        },
+        {
+          "id": "cccd6ee9-4d56-43d6-bf51-425120ae2d63",
+          "start": 1796477632798,
+          "end": 1796477633859,
+          "waitMs": 1265,
+          "runMs": 1061
+        }
+      ]
+    }
+  ],
+  "official": {
+    "id": "ffee828e-76df-4484-8995-b4224c5b84d5",
+    "sizes": [
+      13,
+      13
+    ],
+    "imbalance": 0,
+    "filesChecked": 4
+  },
+  "interrupted": {
+    "id": "eaf3356f-c256-4f58-9267-bf46d8258d24",
+    "error": {
+      "code": "interrupted",
+      "message": "Предыдущий обработчик был остановлен"
+    },
+    "following": "d3bace66-e7b6-4263-b3b7-eaba06485688"
+  },
+  "outcome": "passed",
+  "events": [
+    {
+      "time": "2026-12-05T13:33:45.891Z",
+      "event": "listening",
+      "id": null,
+      "port": 63150
+    },
+    {
+      "time": "2026-12-05T13:33:46.041Z",
+      "event": "accepted",
+      "id": "ffee828e-76df-4484-8995-b4224c5b84d5",
+      "files": 4,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:46.136Z",
+      "event": "started",
+      "id": "ffee828e-76df-4484-8995-b4224c5b84d5",
+      "pid": 4256
+    },
+    {
+      "time": "2026-12-05T13:33:46.198Z",
+      "event": "succeeded",
+      "id": "ffee828e-76df-4484-8995-b4224c5b84d5",
+      "pid": 4256
+    },
+    {
+      "time": "2026-12-05T13:33:47.115Z",
+      "event": "accepted",
+      "id": "1b702e64-62c5-49c8-ad37-926cec81bb97",
+      "files": 3,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:47.196Z",
+      "event": "started",
+      "id": "1b702e64-62c5-49c8-ad37-926cec81bb97",
+      "pid": 10848
+    },
+    {
+      "time": "2026-12-05T13:33:47.259Z",
+      "event": "succeeded",
+      "id": "1b702e64-62c5-49c8-ad37-926cec81bb97",
+      "pid": 10848
+    },
+    {
+      "time": "2026-12-05T13:33:47.305Z",
+      "event": "accepted",
+      "id": "b5fab40d-ea9f-4568-bdbe-01a01f3ab9aa",
+      "files": 3,
+      "packages": 3
+    },
+    {
+      "time": "2026-12-05T13:33:47.353Z",
+      "event": "started",
+      "id": "b5fab40d-ea9f-4568-bdbe-01a01f3ab9aa",
+      "pid": 7836
+    },
+    {
+      "time": "2026-12-05T13:33:47.387Z",
+      "event": "accepted",
+      "id": "3f977a93-216c-4c6b-9f25-deece0d8f123",
+      "files": 2,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:47.427Z",
+      "event": "succeeded",
+      "id": "b5fab40d-ea9f-4568-bdbe-01a01f3ab9aa",
+      "pid": 7836
+    },
+    {
+      "time": "2026-12-05T13:33:47.510Z",
+      "event": "started",
+      "id": "3f977a93-216c-4c6b-9f25-deece0d8f123",
+      "pid": 960
+    },
+    {
+      "time": "2026-12-05T13:33:47.591Z",
+      "event": "accepted",
+      "id": "d351a188-83cd-45a8-bc96-fd55f2bab3f5",
+      "files": 5,
+      "packages": 5
+    },
+    {
+      "time": "2026-12-05T13:33:47.634Z",
+      "event": "succeeded",
+      "id": "3f977a93-216c-4c6b-9f25-deece0d8f123",
+      "pid": 960
+    },
+    {
+      "time": "2026-12-05T13:33:47.665Z",
+      "event": "started",
+      "id": "d351a188-83cd-45a8-bc96-fd55f2bab3f5",
+      "pid": 17624
+    },
+    {
+      "time": "2026-12-05T13:33:47.912Z",
+      "event": "succeeded",
+      "id": "d351a188-83cd-45a8-bc96-fd55f2bab3f5",
+      "pid": 17624
+    },
+    {
+      "time": "2026-12-05T13:33:47.950Z",
+      "event": "accepted",
+      "id": "535b19bc-cd45-4b0e-9c40-5f6532769510",
+      "files": 3,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:47.954Z",
+      "event": "accepted",
+      "id": "d34908f6-e9bf-4754-8772-cc107ef02be8",
+      "files": 3,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:47.958Z",
+      "event": "accepted",
+      "id": "ce6800f9-611a-498b-b6a7-8ef0b72d4b5c",
+      "files": 3,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:48.015Z",
+      "event": "started",
+      "id": "535b19bc-cd45-4b0e-9c40-5f6532769510",
+      "pid": 7868
+    },
+    {
+      "time": "2026-12-05T13:33:48.190Z",
+      "event": "listening",
+      "id": null,
+      "port": 63155
+    },
+    {
+      "time": "2026-12-05T13:33:49.078Z",
+      "event": "succeeded",
+      "id": "535b19bc-cd45-4b0e-9c40-5f6532769510",
+      "pid": 7868
+    },
+    {
+      "time": "2026-12-05T13:33:49.222Z",
+      "event": "started",
+      "id": "d34908f6-e9bf-4754-8772-cc107ef02be8",
+      "pid": 16536
+    },
+    {
+      "time": "2026-12-05T13:33:50.280Z",
+      "event": "succeeded",
+      "id": "d34908f6-e9bf-4754-8772-cc107ef02be8",
+      "pid": 16536
+    },
+    {
+      "time": "2026-12-05T13:33:50.428Z",
+      "event": "started",
+      "id": "ce6800f9-611a-498b-b6a7-8ef0b72d4b5c",
+      "pid": 12528
+    },
+    {
+      "time": "2026-12-05T13:33:51.489Z",
+      "event": "succeeded",
+      "id": "ce6800f9-611a-498b-b6a7-8ef0b72d4b5c",
+      "pid": 12528
+    },
+    {
+      "time": "2026-12-05T13:33:51.523Z",
+      "event": "accepted",
+      "id": "3f9d25f7-cbfb-4ae0-8de3-466f47741d85",
+      "files": 3,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:51.529Z",
+      "event": "accepted",
+      "id": "810187dd-7a3b-40c0-a73c-098635adca1d",
+      "files": 3,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:51.534Z",
+      "event": "accepted",
+      "id": "cccd6ee9-4d56-43d6-bf51-425120ae2d63",
+      "files": 3,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:51.588Z",
+      "event": "started",
+      "id": "3f9d25f7-cbfb-4ae0-8de3-466f47741d85",
+      "pid": 16300
+    },
+    {
+      "time": "2026-12-05T13:33:51.594Z",
+      "event": "started",
+      "id": "810187dd-7a3b-40c0-a73c-098635adca1d",
+      "pid": 10104
+    },
+    {
+      "time": "2026-12-05T13:33:52.650Z",
+      "event": "succeeded",
+      "id": "3f9d25f7-cbfb-4ae0-8de3-466f47741d85",
+      "pid": 16300
+    },
+    {
+      "time": "2026-12-05T13:33:52.657Z",
+      "event": "succeeded",
+      "id": "810187dd-7a3b-40c0-a73c-098635adca1d",
+      "pid": 10104
+    },
+    {
+      "time": "2026-12-05T13:33:52.802Z",
+      "event": "started",
+      "id": "cccd6ee9-4d56-43d6-bf51-425120ae2d63",
+      "pid": 13900
+    },
+    {
+      "time": "2026-12-05T13:33:53.861Z",
+      "event": "succeeded",
+      "id": "cccd6ee9-4d56-43d6-bf51-425120ae2d63",
+      "pid": 13900
+    },
+    {
+      "time": "2026-12-05T13:33:53.880Z",
+      "event": "accepted",
+      "id": "eaf3356f-c256-4f58-9267-bf46d8258d24",
+      "files": 3,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:53.919Z",
+      "event": "started",
+      "id": "eaf3356f-c256-4f58-9267-bf46d8258d24",
+      "pid": 13876
+    },
+    {
+      "time": "2026-12-05T13:33:53.944Z",
+      "event": "accepted",
+      "id": "d3bace66-e7b6-4263-b3b7-eaba06485688",
+      "files": 3,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:53.994Z",
+      "event": "failed",
+      "id": "eaf3356f-c256-4f58-9267-bf46d8258d24",
+      "code": "interrupted",
+      "message": "Предыдущий обработчик был остановлен",
+      "pid": null
+    },
+    {
+      "time": "2026-12-05T13:33:54.001Z",
+      "event": "started",
+      "id": "d3bace66-e7b6-4263-b3b7-eaba06485688",
+      "pid": 13060
+    },
+    {
+      "time": "2026-12-05T13:33:54.057Z",
+      "event": "succeeded",
+      "id": "d3bace66-e7b6-4263-b3b7-eaba06485688",
+      "pid": 13060
+    },
+    {
+      "time": "2026-12-05T13:33:54.079Z",
+      "event": "accepted",
+      "id": "21f6b364-7aca-40f6-96ca-70a15d609a4b",
+      "files": 3,
+      "packages": 2
+    },
+    {
+      "time": "2026-12-05T13:33:54.120Z",
+      "event": "started",
+      "id": "21f6b364-7aca-40f6-96ca-70a15d609a4b",
+      "pid": 7436
+    },
+    {
+      "time": "2026-12-05T13:33:54.331Z",
+      "event": "failed",
+      "id": "21f6b364-7aca-40f6-96ca-70a15d609a4b",
+      "code": "timeout",
+      "message": "Время обработки истекло",
+      "pid": 7436
+    }
+  ]
+}

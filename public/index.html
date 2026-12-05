@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Распределение файлов · Вариант 50</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem}
+label,button{display:block;margin:.7rem 0} li{margin:.4rem 0} li button{display:inline}
+pre{white-space:pre-wrap;overflow-wrap:anywhere} input{max-width:100%}
+</style>
+<h1>Распределение файлов по пакетам</h1>
+<p>Выбери от 2 до 10 файлов. Лимит одного файла — 10 MiB, всего задания — 50 MiB.</p>
+<form id="send">
+<label>Входные файлы <input id="files" type="file" multiple required></label>
+<label>Число пакетов <input id="count" type="number" min="2" max="5" value="2" required></label>
+<button>Отправить</button></form>
+<p id="notice" role="status"></p>
+<h2>Последние задания</h2><select id="jobs" aria-label="Последние задания"></select>
+<h2>Выбранное задание</h2><pre id="details"></pre><ul id="results"></ul>
+<script type="module" src="/app.js"></script></html>
