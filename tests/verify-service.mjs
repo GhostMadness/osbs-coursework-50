@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +10,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { unzipSync } from 'fflate';
 import { verifyResults } from './verify-results.mjs';
 
-const root = path.dirname(fileURLToPath(import.meta.url));
+const root = fileURLToPath(new URL('../', import.meta.url));
 if (!process.argv[2]) throw new Error('Укажите путь к комплекту преподавателя');
 const kit = path.resolve(process.argv[2]);
 const temp = await mkdtemp(path.join(os.tmpdir(), 'filelab50-'));
@@ -25,7 +25,7 @@ function launch(script, env = {}, args = []) {
   child.lines = '';
   for (const stream of [child.stdout, child.stderr]) stream.on('data', b => { child.lines += b.toString(); });
   child.ended = once(child, 'close').then(([code]) => code);
-  if (['server.mjs','worker.mjs'].includes(script)) services.push(child);
+  if (['src/server.mjs','src/worker.mjs'].includes(script)) services.push(child);
   return child;
 }
 async function stop(child) {
@@ -37,11 +37,11 @@ async function waitFor(fn, note, ms = 10000) {
   throw new Error('Истёк срок проверки: ' + note);
 }
 async function startAPI() {
-  api = launch('server.mjs');
+  api = launch('src/server.mjs');
   const match = await waitFor(() => api.lines.match(/"port":(\d+)/), 'запуск API');
   url = 'http://127.0.0.1:' + match[1];
 }
-function startWorker(env = {}) { worker = launch('worker.mjs', env); }
+function startWorker(env = {}) { worker = launch('src/worker.mjs', env); }
 const check = message => { report.checks.push(message); console.log('OK', message); };
 async function post(packages, files = [['same.bin','aaa'],['same.bin','bbb'],['пустой.bin','']]) {
   const form = new FormData();
@@ -54,6 +54,12 @@ const getJob = async id => (await fetch(url + '/api/jobs/' + id)).json();
 const waitState = (id, state) => waitFor(async () => { const j = await getJob(id); return j.state === state && j; }, state);
 try {
   await startAPI(); startWorker();
+  for (const [route, file] of [['/', 'index.html'], ['/app.js', 'app.js']]) {
+    const response = await fetch(url + route);
+    assert.equal(response.status, 200);
+    assert.equal(await response.text(), await readFile(path.join(root, 'public', file), 'utf8'));
+  }
+  check('Главная страница и клиентский JavaScript доступны по HTTP');
   const output = path.join(temp, 'official');
   const examiner = launch(path.join(kit, 'check-http.mjs'), {}, [url, caseDir, output]);
   assert.equal(await examiner.ended, 0, examiner.lines);

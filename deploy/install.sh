@@ -20,7 +20,7 @@ install -m 644 package*.json "$stage/"
 if ! id filelab >/dev/null 2>&1; then
   useradd --system --user-group --home-dir /var/lib/filelab --shell /usr/sbin/nologin filelab
 fi
-install -d -m 755 /opt/filelab /var/www/filelab /opt/filelab/public
+install -d -m 755 /opt/filelab /var/www/filelab /opt/filelab/public /opt/filelab/src
 install -d -o filelab -g filelab -m 750 /var/lib/filelab
 for unit in filelab-api filelab-worker; do
   if systemctl is-active --quiet "$unit"; then systemctl stop "$unit"; fi
@@ -28,7 +28,8 @@ done
 # npm ci has already succeeded. Replace only this app's dependency tree.
 if [[ -d /opt/filelab/node_modules ]]; then mv /opt/filelab/node_modules "$stage/previous-modules"; fi
 cp -a "$stage/node_modules" /opt/filelab/
-install -m 644 distribute.mjs store.mjs upload.mjs server.mjs worker.mjs process-job.mjs VERSION package*.json /opt/filelab/
+install -m 644 src/*.mjs /opt/filelab/src/
+install -m 644 VERSION package*.json /opt/filelab/
 install -m 644 public/* /opt/filelab/public/
 install -m 644 public/* /var/www/filelab/
 if [[ ! -f /opt/filelab/.variant-50 || ! -f /etc/filelab.env ]]; then

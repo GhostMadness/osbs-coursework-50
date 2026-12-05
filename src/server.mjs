@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { db, describe, jobDir, log, now } from './store.mjs';
 import { bad, receive } from './upload.mjs';
 
-const version = (await readFile(new URL('./VERSION', import.meta.url), 'utf8')).trim();
+const version = (await readFile(new URL('../VERSION', import.meta.url), 'utf8')).trim();
 const app = express();
 app.disable('x-powered-by');
 app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
@@ -43,7 +43,7 @@ app.get('/api/jobs/:id/results/:name', (req, res) => {
   if (job.state !== 'succeeded' || !artifact) throw bad(404, 'Готовый результат не найден');
   res.download(path.join(jobDir(job.id), 'results', artifact.name), artifact.name);
 });
-app.use(express.static(fileURLToPath(new URL('./public/', import.meta.url))));
+app.use(express.static(fileURLToPath(new URL('../public/', import.meta.url))));
 app.use((req, res) => res.status(404).json({ message: 'Адрес не найден' }));
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);

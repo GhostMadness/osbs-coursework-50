@@ -24,7 +24,7 @@
 
 ## Развёртывание
 
-**В Ubuntu.** На чистой Ubuntu Server 24.04 установите Git, curl, xz-utils, nginx, sqlite3 и openssh-server. Затем выполните команды раздела об установке Node.js 24 в основном README. На подготовленной ВМ достаточно проверить `/usr/local/bin/node --version` и `/usr/local/bin/npm --version`. Для установки нужны сеть и доступ sudo. Команды для отдельной учебной ВМ приведены ниже.
+**В Ubuntu.** На чистой Ubuntu Server 24.04 установите Git, curl, xz-utils, nginx, sqlite3 и openssh-server. Затем выполните команды раздела [«Подготовка Node.js»](lab-notes.md#подготовка-nodejs). На подготовленной ВМ достаточно проверить `/usr/local/bin/node --version` и `/usr/local/bin/npm --version`. Для установки нужны сеть и доступ sudo. Команды для отдельной учебной ВМ приведены ниже.
 
 ```bash
 sudo apt update
@@ -41,18 +41,18 @@ sudo bash deploy/install.sh
 curl -fsS http://127.0.0.1/api/health
 ```
 
-Для закрытого репозитория можно подготовить исходники из авторизованной копии на Windows. В PowerShell из корня проекта выполните `git archive --format=tar.gz --output=filelab-release.tar.gz 25a5715957a76fa00a02a3292c2966cc54c5e70b`, затем передайте архив через `scp -P 2222 filelab-release.tar.gz artem@127.0.0.1:./`. В Ubuntu распакуйте архив в отдельный каталог, перейдите в него и выполните `sudo bash deploy/install.sh`. Укажите коммит архива в карточке. Для сравнения байтов используйте каталог распаковки.
+Для закрытого репозитория можно подготовить исходники из авторизованной копии на Windows. В PowerShell из корня проекта выполните `git archive --format=tar.gz --output=filelab-release.tar.gz HEAD`, затем передайте архив через `scp -P 2222 filelab-release.tar.gz artem@127.0.0.1:./`. В Ubuntu распакуйте архив в отдельный каталог, перейдите в него и выполните `sudo bash deploy/install.sh`. Укажите коммит архива в карточке. Для сравнения байтов используйте каталог распаковки.
 
 Сценарий устанавливает программу поверх учебного демо, заменяет его страницу, конфигурацию Nginx и обе службы. При первом переходе сохраняет старый env в `/etc/filelab.env.pre-50`. Повторная установка сохраняет настройки варианта 50 и задания. Установщик распознаёт каталог демо по маркеру. В конце проверьте `status=ok`, `topic=50`, `version=1.0.0`.
 
 **На Windows.** Откройте [локальную страницу виртуальной машины](http://127.0.0.1:8080/). Выберите `f1.bin` … `f4.bin` из `fixtures/50` в порядке их номеров, задайте два пакета и нажмите «Отправить». Сохраните ссылку с ID. Откройте её заново и скачайте JSON и оба ZIP.
 
-**Установленная версия.** В Ubuntu из корня сдаваемого checkout последовательно выполните следующее. Сравнение проверяет байты исходников и настроек, включая оба экземпляра клиентских файлов.
+**Установленная версия.** В Ubuntu из корня той версии исходников, из которой запущен установщик, последовательно выполните следующее. Сравнение проверяет байты исходников и настроек, включая оба экземпляра клиентских файлов.
 
 ```bash
 git rev-parse HEAD
 cat /opt/filelab/VERSION
-for f in distribute.mjs store.mjs upload.mjs server.mjs worker.mjs process-job.mjs VERSION package.json package-lock.json public/index.html public/app.js; do cmp "$f" "/opt/filelab/$f" || exit 1; done
+for f in src/*.mjs VERSION package.json package-lock.json public/index.html public/app.js; do cmp "$f" "/opt/filelab/$f" || exit 1; done
 cmp public/index.html /var/www/filelab/index.html && cmp public/app.js /var/www/filelab/app.js
 cmp deploy/filelab-api.service /etc/systemd/system/filelab-api.service
 cmp deploy/filelab-worker.service /etc/systemd/system/filelab-worker.service
@@ -84,7 +84,7 @@ sudo sqlite3 -header /var/lib/filelab/jobs.sqlite 'SELECT id,state,createdAt,sta
 
 ## Выполненные испытания и повтор на ВМ
 
-**Установленная Ubuntu.** Контрольные ZIP проверены побайтно после установки версии 1.0.0. Через браузер также проверены загрузка на три пакета и восстановление задания после обновления страницы. Результаты очереди, остановки служб и перезагрузки собраны в [протоколе OSBS-50](evidence/vm.md).
+**Установленная Ubuntu.** Контрольные ZIP проверены побайтно после установки версии 1.0.0. Через браузер также проверены загрузка на три пакета и восстановление задания после обновления страницы. Результаты очереди, остановки служб и перезагрузки собраны в [протоколе OSBS-50](../evidence/vm.md).
 
 **Автоматический прогон на машине разработки.** В каталоге `evidence` лежат отчёт штатного клиента и результаты независимой проверки скачанных байтов, ошибок, перезапуска и очереди. Испытания запускали отдельные процессы API, worker и child на Windows с Node.js 24.19.0. На успешном задании `ffee828e-76df-4484-8995-b4224c5b84d5` worker запустил PID 4256. Первый ZIP содержал входы f1 и f4 (8 + 5), второй — f2 и f3 (7 + 6). Все четыре файла совпали побайтно. Обе суммы равны 13, разница равна 0.
 
@@ -94,8 +94,8 @@ sudo sqlite3 -header /var/lib/filelab/jobs.sqlite 'SELECT id,state,createdAt,sta
 
 ```bash
 npm ci --ignore-scripts
-node verify-distribute.mjs "../Комплект_для_студентов_53_темы/cases/50"
-node verify-service.mjs "../Комплект_для_студентов_53_темы"
+node tests/verify-distribute.mjs "../Комплект_для_студентов_53_темы/cases/50"
+node tests/verify-service.mjs "../Комплект_для_студентов_53_темы"
 ```
 
 **Проверка установленного сервиса.** На Windows в PowerShell, из корня проекта рядом с комплектом, выполните команды ниже. Папка отчёта должна быть новой. В первом отчёте находятся ID задания и имена скачанных файлов. Вторая команда проверки сверяет их с эталоном темы 50.
@@ -105,7 +105,7 @@ npm.cmd ci --ignore-scripts
 $kit = "../Комплект_для_студентов_53_темы"
 $out = Join-Path $env:TEMP ("filelab-vm-" + [guid]::NewGuid())
 node "$kit/check-http.mjs" http://127.0.0.1:8080 "$kit/cases/50" "$out"
-node verify-results.mjs "$kit/cases/50" "$out"
+node tests/verify-results.mjs "$kit/cases/50" "$out"
 ```
 
 **Опыты, требующие установленной Ubuntu.** Записывайте ID, время, результат и журнал после фактического опыта на своей ВМ.

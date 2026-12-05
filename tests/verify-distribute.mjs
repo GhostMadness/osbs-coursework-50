@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
-import { distribute } from './distribute.mjs';
+import { distribute } from '../src/distribute.mjs';
 
 const caseDir = process.argv[2];
 if (!caseDir) {
